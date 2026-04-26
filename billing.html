@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    /* Billing Info */
+    .billing-info {
+      margin-bottom: 32px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .info-label {
+      font-size: 14px;
+      color: #8a8a8a;
+      min-width: 110px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .update-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #1a1a1a;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+
+    .update-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Invoice History */
+    .invoice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .invoice-header .section-label {
+      margin-bottom: 0;
+    }
+
+    .search-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      color: #8a8a8a;
+    }
+
+    .invoice-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .invoice-row.highlighted {
+      background: #f7f7f7;
+      margin: 0 -20px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .invoice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .invoice-date {
+      font-size: 14px;
+      color: #1a1a1a;
+    }
+
+    .invoice-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .invoice-amount {
+      font-size: 14px;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .badge-paid {
+      font-size: 11px;
+      font-weight: 600;
+      color: #16a34a;
+      border: 1.5px solid #16a34a;
+      border-radius: 4px;
+      padding: 1px 7px;
+    }
+
+    .invoice-desc {
+      font-size: 13px;
+      color: #4a4a4a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Billing Information -->
+  <div class="billing-info">
+    <div class="section-label">BILLING INFORMATION</div>
+
+    <div class="info-row">
+      <span class="info-label">Name</span>
+      <span class="info-value">SIDDHANT PURI</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Billing address</span>
+      <span class="info-value">31 Concord Avenue<br>Cambridge, MA 02138 US</span>
+    </div>
+
+    <a href="#" class="update-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Update information
+    </a>
+  </div>
+
+  <!-- Invoice History -->
+  <div class="invoice-header">
+    <div class="section-label">INVOICE HISTORY</div>
+    <button class="search-btn" aria-label="Search invoices">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="invoice-row">
+    <div class="invoice-top">
+      <span class="invoice-date">Apr 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$21.25</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+  <div class="invoice-row">
+    <div class="invoice-top">
+      <span class="invoice-date">Mar 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$21.25</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+  <div class="invoice-row">
+    <div class="invoice-top">
+      <span class="invoice-date">Feb 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$21.25</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+  <div class="invoice-row highlighted">
+    <div class="invoice-top">
+      <span class="invoice-date">Jan 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$21.25</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+  <div class="invoice-row">
+    <div class="invoice-top">
+      <span class="invoice-date">Dec 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$0.00</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+  <div class="invoice-row">
+    <div class="invoice-top">
+      <span class="invoice-date">Nov 25</span>
+      <div class="invoice-right">
+        <span class="invoice-amount">$21.25</span>
+        <span class="badge-paid">Paid</span>
+      </div>
+    </div>
+    <div class="invoice-desc">ChatGPT Plus Subscription (per seat)</div>
+  </div>
+
+</body>
+</html>
