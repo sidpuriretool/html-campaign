@@ -1,0 +1,44 @@
+name: $NOW Morning Stock Research
+
+on:
+  # Weekdays at 9:00 AM ET (14:00 UTC covers EST; markets pre-open window)
+  schedule:
+    - cron: '0 14 * * 1-5'
+  # Allow ad-hoc runs from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  research:
+    name: Research $NOW & Publish Brief
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: stock_agent/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r stock_agent/requirements.txt
+
+      - name: Run $NOW Research Agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python stock_agent/now_research_agent.py
+
+      # Save the run output as a downloadable artifact for auditing
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: now-brief-${{ github.run_id }}
+          path: /tmp/now_brief_*.md
+          if-no-files-found: ignore
+          retention-days: 30
